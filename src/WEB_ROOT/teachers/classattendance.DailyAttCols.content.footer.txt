@@ -5,7 +5,7 @@
     background-color: pink !important;
   }
 
-  /* /if#redbckgrnd] */
+ /* [/if#redbckgrnd] */
   
   div.dailyAttData {
     display: inline;
