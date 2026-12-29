@@ -25,12 +25,18 @@
 </style>
 <script type="text/javascript" class="dailyAttScript">
   (function DailyAttCodesPlugin() {
+    const psVersion = "~[x:version]";   // the pshtml tag should return the primary two-part version number (e.g., 26.12)
+
     // append headers for attCode and attDescription
     const dailyAttColHdrs = '<div class="dailyAttData"><div class="attCode" align="right">&nbsp;</div><div class="attDescr" align="left">Daily</div></div>';
     $j("th.cvDemarcation:last").next("th").prepend(dailyAttColHdrs);
     // append divs per-student
     const dailyAttStuData = '<div class="dailyAttData"><div class="attCode" align="right">-</div><div class="attDescr" align="left">--</div></div>';
-    $j("tr > td:first-child").siblings("td.cvDemarcation").next("td").prepend(dailyAttStuData);
+    if (psVersion >= 26.12) {
+      $j("tr.studentrow > td:first-child").siblings("td.student_alerts_att").next("td").prepend(dailyAttStuData);
+    } else {
+      $j("tr > td:first-child").siblings("td.cvDemarcation").next("td").prepend(dailyAttStuData);
+    }
 
     // when pagetype=='MultiMeeting', the sectionids of the (many) sections that
     // are meeting will be in $j('input[name=MultiSection]'
